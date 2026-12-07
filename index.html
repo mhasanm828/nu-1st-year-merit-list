@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>মেরিট লিস্ট — অনার্স ১ম বর্ষ পরীক্ষা ২০২৫ | জাতীয় বিশ্ববিদ্যালয়</title>
+<meta name="robots" content="noindex, nofollow">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DHMETJ4J8J"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-DHMETJ4J8J');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#16324f;--navy-dark:#0f2438;--gold:#c9a227;--bg:#f4f6f8;--card:#fff;--text:#1c2733;--muted:#5c6b7a;--green:#1e7d46;--green-bg:#e4f4e9;--red:#b3261e;--red-bg:#fdecea;--amber:#8a6d00;--amber-bg:#fdf3cd;--border:#dbe2e8;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Hind_Siliguri',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+  header{background:linear-gradient(135deg,var(--navy),var(--navy-dark));color:#fff;border-bottom:4px solid var(--gold)}
+  header .wrap{max-width:1100px;margin:0 auto;padding:26px 14px 22px}
+  header h1{font-size:1.45rem;line-height:1.35}
+  header .sub{color:#cdd8e4;font-size:.95rem;margin-top:6px}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 14px 48px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-top:16px}
+  .card h2{font-size:1.1rem;margin-bottom:10px}
+  select{font-family:inherit;font-size:1rem;padding:10px 12px;border:1px solid var(--border);border-radius:8px;width:100%;max-width:420px;background:#fff}
+  .dept-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .dept-btns button{font-family:inherit;font-size:.9rem;padding:7px 12px;border:1px solid var(--border);border-radius:20px;background:#fff;cursor:pointer}
+  .dept-btns button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .filters button{font-family:inherit;font-size:.92rem;padding:8px 14px;border:1px solid var(--border);border-radius:20px;background:#f8fafc;cursor:pointer}
+  .filters button b{font-weight:700}
+  .filters button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+  .stat{background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center}
+  .stat b{display:block;font-size:1.25rem}
+  .stat span{font-size:.82rem;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.92rem}
+  th,td{border:1px solid var(--border);padding:8px 8px;text-align:left;vertical-align:top}
+  th{background:var(--navy);color:#fff;position:sticky;top:0}
+  td.rank{font-weight:700;text-align:center;white-space:nowrap}
+  td.roll{white-space:nowrap;font-weight:600}
+  td.gpa{font-weight:700;text-align:center;white-space:nowrap}
+  td.gpa .fail{color:var(--red)}
+  .paper{display:inline-block;background:#eef2f6;border:1px solid var(--border);border-radius:6px;padding:1px 6px;margin:1px 2px;font-size:.82rem;white-space:nowrap}
+  .paper b{font-weight:700}
+  .paper .f{color:var(--red);font-weight:700}
+  .paper .a{color:#8a6d00;font-weight:700}
+  tr.imp-div td{background:var(--amber-bg);color:var(--amber);font-weight:700;text-align:center;font-size:.95rem}
+  .badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:.82rem;font-weight:600;white-space:nowrap}
+  .badge.p{background:var(--green-bg);color:var(--green)}
+  .badge.np{background:var(--red-bg);color:var(--red)}
+  .badge.w{background:var(--amber-bg);color:var(--amber)}
+  .legend{font-size:.85rem;color:var(--muted);margin-top:10px;line-height:1.7}
+  .legend b{color:var(--text)}
+  .note{font-size:.88rem;color:var(--muted);margin-top:10px}
+  footer{margin-top:28px;text-align:center;color:var(--muted);font-size:.85rem}
+  footer a{color:var(--navy)}
+  @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}table{font-size:.82rem}th,td{padding:6px 5px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>মেরিট লিস্ট — অনার্স ১ম বর্ষ পরীক্ষা ২০২৫</h1>
+  <div class="sub">জাতীয় বিশ্ববিদ্যালয় &nbsp;•&nbsp; সকল কলেজের মেধা তালিকা</div>
+</div></header>
+<div class="wrap">
+  <div class="card">
+    <h2>কলেজ নির্বাচন করুন</h2>
+    <select id="collegeSelect"></select>
+    <div class="dept-btns" id="collegeBtns"></div>
+  </div>
+  <div class="card">
+    <h2>বিভাগ নির্বাচন করুন</h2>
+    <select id="deptSelect"></select>
+    <div class="dept-btns" id="deptBtns"></div>
+  </div>
+  <div class="card" id="deptCard" style="display:none">
+    <h2 id="deptTitle"></h2>
+    <div class="stats">
+      <div class="stat"><b id="stTotal">—</b><span>মোট শিক্ষার্থী</span></div>
+      <div class="stat"><b id="stRanked">—</b><span>মেরিট লিস্টে</span></div>
+      <div class="stat"><b id="stPromoted">—</b><span>Promoted</span></div>
+      <div class="stat"><b id="stNotProm">—</b><span>Not Promoted</span></div>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr>
+        <th>মেরিট</th><th>রোল</th><th>নাম</th><th>GPA</th><th>বিষয়ভিত্তিক ফলাফল</th><th>ফলাফল</th>
+      </tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    </div>
+    <div class="legend" id="legend"></div>
+    <p class="note">GPA কলামে F = Fail, Ab = Absent। যেমন “2F 1Ab” মানে ২টি বিষয়ে Fail ও ১টি বিষয়ে Absent। মেরিট র‍্যাংক শুধু তাদেরই দেওয়া হয়েছে যাদের সব পেপারে পাস আছে। “—” মানে Improvement (আংশিক) পরীক্ষার্থী — এদের Promoted/Not Promoted দেখানো হয় না।</p>
+  </div>
+  <footer>
+    <p>সকল তথ্য জাতীয় বিশ্ববিদ্যালয়ের অফিসিয়াল ওয়েবসাইট <a href="https://result.nu.ac.bd/" target="_blank" rel="noopener">result.nu.ac.bd</a> থেকে নেওয়া।</p>
+    <p>Developed by MD HASAN MAHMUD • Marketing Department, 21-22 Session</p>
+  </footer>
+</div>
+<script>
+var DATA = null;
+var currentCollege = "bm-college";
+var currentDept = "bm-college-marketing";
+function bn(n){return String(n).replace(/[0-9]/g,function(d){return "০১২৩৪৫৬৭৮৯"[+d];});}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function gradeChip(pair){
+  var parts = pair.split(":");
+  var code = parts[0], g = parts[1];
+  var cls = g === "Fail" ? "f" : (g === "Absent" ? "a" : "");
+  return '<span class="paper">' + esc(code) + ': <b class="' + cls + '">' + esc(g) + '</b></span>';
+}
+var curFilter = "all";
+function matchFilter(r){
+  if(curFilter === "all") return true;
+  if(curFilter === "promoted") return r[5] === "P" || r[5] === "CP";
+  if(curFilter === "fail") return r[4].indexOf(":Fail") !== -1;
+  if(curFilter === "regular") return r[7] === "REG";
+  if(curFilter === "improvement") return r[7] === "IMP";
+  return true;
+}
+function renderFilters(d){
+  var counts = {
+    all: d.students.length,
+    promoted: 0, fail: 0, regular: 0, improvement: 0
+  };
+  d.students.forEach(function(r){
+    if(r[5] === "P" || r[5] === "CP") counts.promoted++;
+    if(r[4].indexOf(":Fail") !== -1) counts.fail++;
+    if(r[7] === "REG") counts.regular++;
+    if(r[7] === "IMP") counts.improvement++;
+  });
+  var labels = {all:"সবাই", promoted:"Promoted", fail:"Fail আছে", regular:"Regular", improvement:"Improvement"};
+  var html = "";
+  Object.keys(labels).forEach(function(k){
+    html += '<button data-f="' + k + '" class="' + (curFilter === k ? "active" : "") + '">' + labels[k] + ' (<b>' + bn(counts[k]) + '</b>)</button>';
+  });
+  var box = document.getElementById("filters");
+  box.innerHTML = html;
+  box.querySelectorAll("button").forEach(function(b){
+    b.onclick = function(){ curFilter = b.dataset.f; render(currentDept); };
+  });
+}
+function render(slug){
+  var d = DATA.departments[slug];
+  if(!d) return;
+  currentDept = slug;
+  currentCollege = d.college;
+  var college = DATA.colleges[d.college];
+  document.getElementById("deptCard").style.display = "block";
+  document.getElementById("deptTitle").textContent = d.bn + " (" + d.en + ") — " + college.bn + " — মেরিট লিস্ট";
+  document.getElementById("stTotal").textContent = bn(d.total);
+  document.getElementById("stRanked").textContent = bn(d.ranked);
+  document.getElementById("stPromoted").textContent = bn(d.promoted);
+  document.getElementById("stNotProm").textContent = bn(d.not_promoted);
+  renderFilters(d);
+  var rows = "";
+  var impShown = false;
+  d.students.forEach(function(r){
+    if(!matchFilter(r)) return;
+    if(r[6] === 1 && !impShown){
+      impShown = true;
+      rows += "<tr class='imp-div'><td colspan='6'>Improvement পরীক্ষার্থী</td></tr>";
+    }
+    var rank = r[0] === null ? "—" : bn(r[0]);
+    var gpa = r[3];
+    var gpaHtml = (gpa === "—") ? "—" : ((/F|Ab/.test(gpa)) ? '<span class="fail">' + esc(gpa) + '</span>' : esc(gpa));
+    var papers = r[4] ? r[4].split(";").map(gradeChip).join(" ") : "—";
+    var badge = r[5] === "P" ? '<span class="badge p">Promoted</span>'
+      : (r[5] === "NP" ? '<span class="badge np">Not Promoted</span>'
+      : (r[5] === "W" ? '<span class="badge w">Withheld</span>'
+      : (r[5] === "CP" ? '<span class="badge w">Conditional Promoted</span>'
+      : (r[5] === "R" ? '<span class="badge w">Reported</span>'
+      : '<span class="badge w">—</span>'))));
+    rows += "<tr><td class='rank'>" + rank + "</td><td class='roll'>" + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td><td class='gpa'>" + gpaHtml + "</td><td>" + papers + "</td><td>" + badge + "</td></tr>";
+  });
+  document.getElementById("tbody").innerHTML = rows;
+  var leg = Object.keys(d.papers).sort().map(function(c){
+    return "<b>" + esc(c) + "</b> — " + esc(d.papers[c]);
+  }).join(" &nbsp;•&nbsp; ");
+  document.getElementById("legend").innerHTML = leg ? "পেপার কোড: " + leg : "";
+  document.getElementById("deptSelect").value = slug;
+  document.getElementById("collegeSelect").value = d.college;
+  document.querySelectorAll("#deptBtns button").forEach(function(b){
+    b.classList.toggle("active", b.dataset.slug === slug);
+  });
+  document.querySelectorAll("#collegeBtns button").forEach(function(b){
+    b.classList.toggle("active", b.dataset.slug === d.college);
+  });
+  var url = new URL(location.href);
+  url.searchParams.set("college", d.college);
+  url.searchParams.set("dept", slug);
+  history.replaceState(null, "", url);
+}
+function renderCollege(slug, firstDept){
+  var c = DATA.colleges[slug];
+  if(!c) return;
+  currentCollege = slug;
+  var order = c.departments.slice().sort(function(a, b){
+    return DATA.departments[a].en.localeCompare(DATA.departments[b].en);
+  });
+  var sel = document.getElementById("deptSelect");
+  sel.innerHTML = "";
+  order.forEach(function(ds){
+    var d = DATA.departments[ds];
+    var o = document.createElement("option");
+    o.value = ds; o.textContent = d.bn + " (" + d.en + ")";
+    sel.appendChild(o);
+  });
+  var btns = document.getElementById("deptBtns");
+  btns.innerHTML = "";
+  order.forEach(function(ds){
+    var d = DATA.departments[ds];
+    var b = document.createElement("button");
+    b.textContent = d.bn; b.dataset.slug = ds;
+    b.onclick = function(){ curFilter = "all"; render(ds); };
+    btns.appendChild(b);
+  });
+  document.getElementById("collegeSelect").value = slug;
+  document.querySelectorAll("#collegeBtns button").forEach(function(b){
+    b.classList.toggle("active", b.dataset.slug === slug);
+  });
+  var target = firstDept && DATA.departments[firstDept] && DATA.departments[firstDept].college === slug
+    ? firstDept : order[0];
+  curFilter = "all";
+  render(target);
+}
+function init(){
+  fetch("data.json").then(function(r){return r.json();}).then(function(j){
+    DATA = j;
+    var collegeOrder = Object.keys(j.colleges).sort(function(a, b){
+      return j.colleges[a].en.localeCompare(j.colleges[b].en);
+    });
+    var csel = document.getElementById("collegeSelect");
+    collegeOrder.forEach(function(slug){
+      var c = j.colleges[slug];
+      var o = document.createElement("option");
+      o.value = slug; o.textContent = c.bn + " (" + c.en + ")";
+      csel.appendChild(o);
+    });
+    var cbtns = document.getElementById("collegeBtns");
+    collegeOrder.forEach(function(slug){
+      var c = j.colleges[slug];
+      var b = document.createElement("button");
+      b.textContent = c.bn; b.dataset.slug = slug;
+      b.onclick = function(){ renderCollege(slug); };
+      cbtns.appendChild(b);
+    });
+    csel.onchange = function(){ renderCollege(csel.value); };
+    document.getElementById("deptSelect").onchange = function(){
+      curFilter = "all"; render(document.getElementById("deptSelect").value);
+    };
+    var params = new URLSearchParams(location.search);
+    var college = params.get("college");
+    var dept = params.get("dept");
+    if(college && j.colleges[college]){
+      renderCollege(college, dept);
+    } else if(dept && j.departments[dept]){
+      renderCollege(j.departments[dept].college, dept);
+    } else {
+      renderCollege("bm-college", "bm-college-marketing");
+    }
+  });
+}
+init();
+</script>
+</body>
+</html>
