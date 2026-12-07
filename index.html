@@ -69,6 +69,14 @@ gtag('config', 'G-DHMETJ4J8J');
 </div></header>
 <div class="wrap">
   <div class="card">
+    <h2>প্রোগ্রাম নির্বাচন করুন</h2>
+    <div class="dept-btns" id="progBtns">
+      <button data-prog="honours" class="active">অনার্স</button>
+      <button data-prog="degree">ডিগ্রি</button>
+    </div>
+    <p class="note" id="progNote">অনার্স ১ম বর্ষ পরীক্ষা ২০২৫</p>
+  </div>
+  <div class="card">
     <h2>কলেজ নির্বাচন করুন</h2>
     <select id="collegeSelect"></select>
     <div class="dept-btns" id="collegeBtns"></div>
@@ -97,6 +105,7 @@ gtag('config', 'G-DHMETJ4J8J');
     </div>
     <div class="legend" id="legend"></div>
     <p class="note">GPA কলামে F = Fail, Ab = Absent। যেমন “2F 1Ab” মানে ২টি বিষয়ে Fail ও ১টি বিষয়ে Absent। মেরিট র‍্যাংক শুধু তাদেরই দেওয়া হয়েছে যাদের সব পেপারে পাস আছে। “—” মানে Improvement (আংশিক) পরীক্ষার্থী — এদের Promoted/Not Promoted দেখানো হয় না।</p>
+    <p class="note" id="degreeNote" style="display:none">ডিগ্রির GPA = সব পেপারের গ্রেড পয়েন্টের সরল গড় (C=2.00, D=1.00; Fail=0.00, Absent বাদ)।</p>
   </div>
   <footer>
     <p>সকল তথ্য জাতীয় বিশ্ববিদ্যালয়ের অফিসিয়াল ওয়েবসাইট <a href="https://result.nu.ac.bd/" target="_blank" rel="noopener">result.nu.ac.bd</a> থেকে নেওয়া।</p>
@@ -105,8 +114,32 @@ gtag('config', 'G-DHMETJ4J8J');
 </div>
 <script>
 var DATA = null;
+var currentProgram = "honours";
 var currentCollege = "bm-college";
 var currentDept = "bm-college-marketing";
+function progOf(d){ return d.program || "honours"; }
+function examOf(d){ return d.exam || "Honours 1st Year 2025"; }
+function setProgramHeader(){
+  var isDegree = currentProgram === "degree";
+  document.querySelector("header h1").textContent = isDegree
+    ? "মেরিট লিস্ট — ডিগ্রি ১ম বর্ষ পরীক্ষা ২০২৪"
+    : "মেরিট লিস্ট — অনার্স ১ম বর্ষ পরীক্ষা ২০২৫";
+  document.getElementById("progNote").textContent = isDegree
+    ? "ডিগ্রি ১ম বর্ষ পরীক্ষা ২০২৪"
+    : "অনার্স ১ম বর্ষ পরীক্ষা ২০২৫";
+  document.querySelectorAll("#progBtns button").forEach(function(b){
+    b.classList.toggle("active", b.dataset.prog === currentProgram);
+  });
+}
+function collegesForProgram(){
+  return Object.keys(DATA.colleges).filter(function(slug){
+    return DATA.colleges[slug].departments.some(function(ds){
+      return progOf(DATA.departments[ds]) === currentProgram;
+    });
+  }).sort(function(a, b){
+    return DATA.colleges[a].en.localeCompare(DATA.colleges[b].en);
+  });
+}
 function bn(n){return String(n).replace(/[0-9]/g,function(d){return "০১২৩৪৫৬৭৮৯"[+d];});}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function gradeChip(pair){
@@ -153,7 +186,8 @@ function render(slug){
   currentCollege = d.college;
   var college = DATA.colleges[d.college];
   document.getElementById("deptCard").style.display = "block";
-  document.getElementById("deptTitle").textContent = d.bn + " (" + d.en + ") — " + college.bn + " — মেরিট লিস্ট";
+  document.getElementById("deptTitle").textContent = d.bn + " (" + d.en + ") — " + college.bn + " — " + examOf(d) + " মেরিট লিস্ট";
+  document.getElementById("degreeNote").style.display = progOf(d) === "degree" ? "block" : "none";
   document.getElementById("stTotal").textContent = bn(d.total);
   document.getElementById("stRanked").textContent = bn(d.ranked);
   document.getElementById("stPromoted").textContent = bn(d.promoted);
@@ -193,17 +227,44 @@ function render(slug){
     b.classList.toggle("active", b.dataset.slug === d.college);
   });
   var url = new URL(location.href);
+  url.searchParams.set("program", progOf(d));
   url.searchParams.set("college", d.college);
   url.searchParams.set("dept", slug);
   history.replaceState(null, "", url);
+}
+function renderProgram(){
+  setProgramHeader();
+  var order = collegesForProgram();
+  var csel = document.getElementById("collegeSelect");
+  csel.innerHTML = "";
+  order.forEach(function(slug){
+    var c = DATA.colleges[slug];
+    var o = document.createElement("option");
+    o.value = slug; o.textContent = c.bn + " (" + c.en + ")";
+    csel.appendChild(o);
+  });
+  var cbtns = document.getElementById("collegeBtns");
+  cbtns.innerHTML = "";
+  order.forEach(function(slug){
+    var c = DATA.colleges[slug];
+    var b = document.createElement("button");
+    b.textContent = c.bn; b.dataset.slug = slug;
+    b.onclick = function(){ renderCollege(slug); };
+    cbtns.appendChild(b);
+  });
+  var college = order.indexOf(currentCollege) !== -1 ? currentCollege : order[0];
+  renderCollege(college);
 }
 function renderCollege(slug, firstDept){
   var c = DATA.colleges[slug];
   if(!c) return;
   currentCollege = slug;
-  var order = c.departments.slice().sort(function(a, b){
+  var order = c.departments.filter(function(ds){
+    return progOf(DATA.departments[ds]) === currentProgram;
+  }).sort(function(a, b){
     return DATA.departments[a].en.localeCompare(DATA.departments[b].en);
   });
+  if(!order.length) return;
   var sel = document.getElementById("deptSelect");
   sel.innerHTML = "";
   order.forEach(function(ds){
@@ -233,37 +294,32 @@ function renderCollege(slug, firstDept){
 function init(){
   fetch("data.json").then(function(r){return r.json();}).then(function(j){
     DATA = j;
-    var collegeOrder = Object.keys(j.colleges).sort(function(a, b){
-      return j.colleges[a].en.localeCompare(j.colleges[b].en);
+    document.querySelectorAll("#progBtns button").forEach(function(b){
+      b.onclick = function(){
+        if(currentProgram === b.dataset.prog) return;
+        currentProgram = b.dataset.prog;
+        curFilter = "all";
+        renderProgram();
+      };
     });
-    var csel = document.getElementById("collegeSelect");
-    collegeOrder.forEach(function(slug){
-      var c = j.colleges[slug];
-      var o = document.createElement("option");
-      o.value = slug; o.textContent = c.bn + " (" + c.en + ")";
-      csel.appendChild(o);
-    });
-    var cbtns = document.getElementById("collegeBtns");
-    collegeOrder.forEach(function(slug){
-      var c = j.colleges[slug];
-      var b = document.createElement("button");
-      b.textContent = c.bn; b.dataset.slug = slug;
-      b.onclick = function(){ renderCollege(slug); };
-      cbtns.appendChild(b);
-    });
-    csel.onchange = function(){ renderCollege(csel.value); };
+    document.getElementById("collegeSelect").onchange = function(){ renderCollege(document.getElementById("collegeSelect").value); };
     document.getElementById("deptSelect").onchange = function(){
       curFilter = "all"; render(document.getElementById("deptSelect").value);
     };
     var params = new URLSearchParams(location.search);
+    var program = params.get("program");
+    if(program === "degree" || program === "honours") currentProgram = program;
     var college = params.get("college");
     var dept = params.get("dept");
-    if(college && j.colleges[college]){
-      renderCollege(college, dept);
-    } else if(dept && j.departments[dept]){
+    if(dept && j.departments[dept]){
+      currentProgram = progOf(j.departments[dept]);
+      renderProgram();
       renderCollege(j.departments[dept].college, dept);
+    } else if(college && j.colleges[college]){
+      renderProgram();
+      renderCollege(college);
     } else {
-      renderCollege("bm-college", "bm-college-marketing");
+      renderProgram();
     }
   });
 }
