@@ -12,7 +12,7 @@ Filter tabs: সবাই / Promoted / Fail আছে / Regular / Improvement.
 
 ## Data
 
-- 8 colleges, 40 departments, 8,425 students (Honours 1st Year, Exam 2025).
+- 12 colleges, 47 departments, 9,194 students (Honours 1st Year, Exam 2025).
 - All data comes from the National University official result site
   (result.nu.ac.bd) via the NU API — no invented data.
 - GPA rule: credit-weighted, Fail = 0.00, Absent excluded. Merit rank only
