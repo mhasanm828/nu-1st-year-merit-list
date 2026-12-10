@@ -45,9 +45,8 @@ gtag('config', 'G-DHMETJ4J8J');
   .msg.info{display:block;background:#eef2f6;color:var(--text);border:1px solid var(--border)}
   .lockbar{margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--green-bg);color:var(--green);border:1px solid #a8d5b5;font-size:.93rem;display:none}
   .lockbar.show{display:block}
-  .filterrow input{font-family:inherit;font-size:1rem;padding:10px 12px;border:1px solid var(--border);border-radius:8px;width:100%}
-  .count{font-size:.88rem;color:var(--muted);margin-top:8px}
-  .dept{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-top:12px;background:#fff}
+  .result{display:none;margin-top:14px}
+  .dept{border:1px solid var(--border);border-radius:12px;padding:14px 16px;background:#fff}
   .dept h3{font-size:1.05rem}
   .dept .en{color:var(--muted);font-size:.88rem}
   .dept .meta{font-size:.9rem;color:var(--muted);margin-top:4px}
@@ -55,8 +54,6 @@ gtag('config', 'G-DHMETJ4J8J');
   .dept .actions{margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   .dl{font-family:inherit;font-size:.95rem;font-weight:600;padding:9px 18px;border-radius:8px;text-decoration:none;display:inline-block}
   .dl.on{background:var(--green);color:#fff}
-  .dl.off{background:#eef2f6;color:var(--muted);cursor:not-allowed;border:1px dashed var(--border)}
-  .locknote{font-size:.85rem;color:var(--muted)}
   .note{font-size:.88rem;color:var(--muted);margin-top:10px}
   footer{margin-top:28px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--navy)}
@@ -87,14 +84,8 @@ gtag('config', 'G-DHMETJ4J8J');
     </div>
     <div class="lockbar" id="lockBar"></div>
     <div class="msg" id="msgBox"></div>
+    <div class="result" id="result"></div>
     <p class="note">আপনার রেজিস্ট্রেশন নম্বরটি আপনার বিভাগের PDF খুঁজে বের করতে ব্যবহার হয়। অন্য কারো রেজিস্ট্রেশন দিয়ে ডাউনলোড করা যাবে না।</p>
-  </div>
-
-  <div class="card">
-    <h2>সব বিভাগের PDF</h2>
-    <div class="filterrow"><input id="filterInput" type="text" placeholder="কলেজ বা বিভাগের নাম লিখে খুঁজুন…"></div>
-    <div class="count" id="listCount"></div>
-    <div id="deptList"></div>
   </div>
 
   <footer>
@@ -114,53 +105,43 @@ function setLock(lock){try{localStorage.setItem(LOCK_KEY,JSON.stringify(lock));}
 function showMsg(kind,text){var b=document.getElementById("msgBox");b.className="msg "+kind;b.innerHTML=text;}
 function clearMsg(){var b=document.getElementById("msgBox");b.className="msg";b.innerHTML="";}
 function deptBySlug(slug){for(var i=0;i<INDEX.departments.length;i++){if(INDEX.departments[i].slug===slug)return INDEX.departments[i];}return null;}
-function unlockedSlugs(){var l=getLock();return l&&l.slugs?l.slugs:[];}
 function refreshLockBar(){
   var bar=document.getElementById("lockBar"),l=getLock();
   if(!l||!l.reg){bar.className="lockbar";bar.innerHTML="";return;}
-  var names=l.slugs.map(function(s){var d=deptBySlug(s);return d?esc(d.college_bn+" — "+d.dept_bn):"";}).join(", ");
+  var seen={},names=[];
+  l.slugs.forEach(function(s){var d=deptBySlug(s);if(d){var n=d.college_bn+" — "+d.dept_bn;if(!seen[n]){seen[n]=1;names.push(esc(n));}}});
   bar.className="lockbar show";
-  bar.innerHTML="🔒 এই ডিভাইস থেকে রেজিস্ট্রেশন <b>"+esc(maskReg(l.reg))+"</b> ব্যবহার করা হয়েছে — আনলক করা PDF: "+names+"।";
+  bar.innerHTML="🔒 এই ডিভাইস থেকে রেজিস্ট্রেশন <b>"+esc(maskReg(l.reg))+"</b> ব্যবহার করা হয়েছে — আনলক করা PDF: "+names.join(", ")+"।";
 }
-function renderList(){
-  var q=(document.getElementById("filterInput").value||"").toLowerCase().trim();
-  var un=unlockedSlugs(),html="",shown=0;
-  INDEX.departments.forEach(function(d){
-    var hay=(d.college_bn+" "+d.dept_bn+" "+d.college_en+" "+d.dept_en).toLowerCase();
-    if(q&&hay.indexOf(q)===-1)return;
-    shown++;
-    var on=un.indexOf(d.slug)!==-1;
-    var topper=d.topper?(" • টপার: <b>"+esc(d.topper.name)+" ("+esc(d.topper.gpa)+")</b>"):"";
-    var dl=on
-      ?'<a class="dl on" href="pdfs/'+esc(d.file)+'" download>⬇ PDF ডাউনলোড</a>'
-      :'<span class="dl off">🔒 PDF ডাউনলোড</span>';
-    html+='<div class="dept"><h3>'+esc(d.college_bn)+' — '+esc(d.dept_bn)+'</h3>'
-      +'<div class="en">'+esc(d.college_en)+' • '+esc(d.dept_en)+'</div>'
-      +'<div class="meta">মোট <b>'+bn(d.total||0)+'</b> জন • মেরিট লিস্টে <b>'+bn(d.ranked||0)+'</b> জন • Promoted <b>'+bn(d.promoted||0)+'</b> জন'+topper+'</div>'
-      +'<div class="actions">'+dl+(on?"":'<span class="locknote">ডাউনলোড করতে উপরে আপনার রেজিস্ট্রেশন নম্বর দিন।</span>')+'</div></div>';
-  });
-  document.getElementById("deptList").innerHTML=html||'<p class="note">কোনো বিভাগ পাওয়া যায়নি।</p>';
-  document.getElementById("listCount").textContent="দেখানো হচ্ছে "+bn(shown)+"টি বিভাগ (মোট "+bn(INDEX.departments.length)+"টি)";
+function showResult(d){
+  var r=document.getElementById("result");
+  var topper=d.topper?(" • টপার: <b>"+esc(d.topper.name)+" ("+esc(d.topper.gpa)+")</b>"):"";
+  r.innerHTML='<div class="dept"><h3>'+esc(d.college_bn)+' — '+esc(d.dept_bn)+'</h3>'
+    +'<div class="en">'+esc(d.college_en)+' • '+esc(d.dept_en)+'</div>'
+    +'<div class="meta">মোট <b>'+bn(d.total||0)+'</b> জন • মেরিট লিস্টে <b>'+bn(d.ranked||0)+'</b> জন • Promoted <b>'+bn(d.promoted||0)+'</b> জন'+topper+'</div>'
+    +'<div class="actions"><a class="dl on" href="pdfs/'+esc(d.file)+'" download>⬇ PDF ডাউনলোড</a></div></div>';
+  r.style.display="block";
+  if(r.scrollIntoView)r.scrollIntoView({behavior:"smooth",block:"center"});
 }
+function hideResult(){var r=document.getElementById("result");r.style.display="none";r.innerHTML="";}
 function doSearch(){
   var reg=(document.getElementById("regInput").value||"").replace(/\D/g,"");
-  if(!/^\d{11}$/.test(reg)){showMsg("err","সঠিক ১১ সংখ্যার রেজিস্ট্রেশন নম্বর দিন।");return;}
+  if(!/^\d{11}$/.test(reg)){hideResult();showMsg("err","সঠিক ১১ সংখ্যার রেজিস্ট্রেশন নম্বর দিন।");return;}
   var lock=getLock();
   if(lock&&lock.reg&&lock.reg!==reg){
-    showMsg("err","এই ডিভাইস/IP থেকে ইতিমধ্যে রেজিস্ট্রেশন <b>"+esc(maskReg(lock.reg))+"</b> ব্যবহার করা হয়েছে।<br>একটি IP থেকে শুধু একটি রেজিস্ট্রেশন দিয়ে ডাউনলোড করা যায় — অন্য রেজিস্ট্রেশন দিয়ে ডাউনলোড করতে চাইলে অন্য ডিভাইস বা নেটওয়ার্ক ব্যবহার করুন।");
+    hideResult();
+    showMsg("err","এই ডিভাইস/IP থেকে ইতিমধ্যে রেজিস্ট্রেশন <b>"+esc(maskReg(lock.reg))+"</b> ব্যবহার করা হয়েছে।<br>একটি IP থেকে শুধু একটি রেজিস্ট্রেশন দিয়ে ডাউনলোড করা যায় — এই ডিভাইসে শুধু ওই রেজিস্ট্রেশনটিই বৈধ, অন্য রেজিস্ট্রেশন দিয়ে ডাউনলোড করতে চাইলে অন্য ডিভাইস বা নেটওয়ার্ক ব্যবহার করুন।");
     return;
   }
   var slugs=INDEX.regmap[reg];
   if(!slugs||!slugs.length){
+    hideResult();
     showMsg("err","এই রেজিস্ট্রেশন নম্বরের কোনো মেরিট লিস্ট PDF পাওয়া যায়নি। নম্বরটি ঠিক আছে কি না দেখে আবার চেষ্টা করুন।");
     return;
   }
   setLock({reg:reg,slugs:slugs,ip:myIP,ts:Date.now()});
-  refreshLockBar();renderList();
-  var d=deptBySlug(slugs[0]);
-  var links=slugs.map(function(s){var dd=deptBySlug(s);return '<a class="btn gold" style="text-decoration:none;display:inline-block;margin:4px 6px 0 0" href="pdfs/'+esc(dd.file)+'" download>⬇ '+esc(dd.college_bn+' — '+dd.dept_bn)+' PDF</a>';}).join("");
-  showMsg("ok","✅ পাওয়া গেছে — <b>"+esc(d.college_bn)+" — "+esc(d.dept_bn)+"</b><br>নিচের বোতামে ক্লিক করে PDF ডাউনলোড করুন।<br>"+links);
-  var el=document.getElementById("msgBox");if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"center"});
+  refreshLockBar();clearMsg();
+  showResult(deptBySlug(slugs[0]));
 }
 function fetchIP(){
   var done=false;
@@ -173,18 +154,17 @@ function fetchIP(){
 }
 document.getElementById("searchBtn").onclick=doSearch;
 document.getElementById("regInput").addEventListener("keydown",function(e){if(e.key==="Enter")doSearch();});
-document.getElementById("filterInput").addEventListener("input",renderList);
 fetch("pdfs-index.json").then(function(r){return r.json();}).then(function(j){
   INDEX=j;
   document.getElementById("stPdfs").textContent=bn(j.stats.pdfs);
   document.getElementById("stStudents").textContent=bn(j.stats.students);
   document.getElementById("stRanked").textContent=bn(j.stats.ranked);
   document.getElementById("stPromoted").textContent=bn(j.stats.promoted);
-  refreshLockBar();renderList();
+  refreshLockBar();
   var params=new URLSearchParams(location.search),r0=params.get("reg");
   if(r0){document.getElementById("regInput").value=r0;doSearch();}
 }).catch(function(){
-  document.getElementById("deptList").innerHTML='<p class="note">তথ্য লোড করা যায়নি। পেজটি রিফ্রেশ করুন।</p>';
+  showMsg("err","তথ্য লোড করা যায়নি। পেজটি রিফ্রেশ করুন।");
 });
 fetchIP();
 </script>
