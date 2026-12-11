@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>রেজিস্ট্রেশন দিয়ে খুঁজুন — মেরিট লিস্ট অনার্স ১ম বর্ষ ২০২৫ | জাতীয় বিশ্ববিদ্যালয়</title>
+<meta name="robots" content="noindex, nofollow">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DHMETJ4J8J"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-DHMETJ4J8J');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#16324f;--navy-dark:#0f2438;--gold:#c9a227;--bg:#f4f6f8;--card:#fff;--text:#1c2733;--muted:#5c6b7a;--green:#1e7d46;--green-bg:#e4f4e9;--red:#b3261e;--red-bg:#fdecea;--amber:#8a6d00;--amber-bg:#fdf3cd;--border:#dbe2e8;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+  header{background:linear-gradient(135deg,var(--navy),var(--navy-dark));color:#fff;border-bottom:4px solid var(--gold)}
+  header .wrap{max-width:1100px;margin:0 auto;padding:26px 14px 22px}
+  header h1{font-size:1.45rem;line-height:1.35}
+  header .sub{color:#cdd8e4;font-size:.95rem;margin-top:6px}
+  header .sub a{color:#fff}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 14px 48px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-top:16px}
+  .card h2{font-size:1.1rem;margin-bottom:10px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+  .stat{background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center}
+  .stat b{display:block;font-size:1.25rem}
+  .stat span{font-size:.82rem;color:var(--muted)}
+  .searchrow{display:flex;gap:8px;flex-wrap:wrap}
+  .searchrow input{font-family:inherit;font-size:1.05rem;padding:11px 12px;border:1px solid var(--border);border-radius:8px;flex:1;min-width:220px}
+  .btn{font-family:inherit;font-size:1rem;font-weight:600;padding:11px 22px;border:none;border-radius:8px;background:var(--navy);color:#fff;cursor:pointer}
+  .btn:hover{background:var(--navy-dark)}
+  .msg{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:.95rem;display:none}
+  .msg.err{display:block;background:var(--red-bg);color:var(--red);border:1px solid #f2b8b5}
+  .msg.ok{display:block;background:var(--green-bg);color:var(--green);border:1px solid #a8d5b5}
+  .msg.info{display:block;background:#eef2f6;color:var(--text);border:1px solid var(--border)}
+  .dept{border:1px solid var(--border);border-radius:12px;padding:14px 16px;background:#fff;margin-top:12px}
+  .dept h3{font-size:1.05rem}
+  .dept .en{color:var(--muted);font-size:.88rem}
+  .dept .meta{font-size:.9rem;color:var(--muted);margin-top:4px}
+  .dept .meta b{color:var(--text)}
+  .dept .actions{margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .dl{font-family:inherit;font-size:.95rem;font-weight:600;padding:9px 18px;border-radius:8px;text-decoration:none;display:inline-block}
+  .dl.on{background:var(--green);color:#fff}
+  .dl.ghost{background:#fff;border:1px solid var(--border);color:var(--navy)}
+  .badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:.82rem;font-weight:600;white-space:nowrap}
+  .badge.p{background:var(--green-bg);color:var(--green)}
+  .note{font-size:.88rem;color:var(--muted);margin-top:10px}
+  footer{margin-top:28px;text-align:center;color:var(--muted);font-size:.85rem}
+  footer a{color:var(--navy)}
+  @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.searchrow .btn{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>🔍 রেজিস্ট্রেশন দিয়ে খুঁজুন</h1>
+  <div class="sub">মেরিট লিস্ট — অনার্স ১ম বর্ষ পরীক্ষা ২০২৫ &nbsp;•&nbsp; জাতীয় বিশ্ববিদ্যালয় &nbsp;•&nbsp; <a href="index.html">সব মেরিট লিস্ট দেখুন</a></div>
+</div></header>
+<div class="wrap">
+  <div class="card">
+    <div class="stats">
+      <div class="stat"><b id="stPdfs">—</b><span>মোট PDF / বিভাগ</span></div>
+      <div class="stat"><b id="stStudents">—</b><span>মোট শিক্ষার্থী</span></div>
+      <div class="stat"><b id="stRanked">—</b><span>মেরিট লিস্টে</span></div>
+      <div class="stat"><b id="stPromoted">—</b><span>Promoted</span></div>
+    </div>
+  </div>
+
+  <div class="card" id="scopedCard" style="display:none">
+    <h2 id="scopedTitle"></h2>
+    <div id="scopedBody"></div>
+  </div>
+
+  <div class="card">
+    <h2>রেজিস্ট্রেশন নম্বর লিখুন</h2>
+    <p class="note" style="margin-top:0">যেকোনো ১১ সংখ্যার রেজিস্ট্রেশন নম্বর দিয়ে খুঁজুন — নম্বরটি ফাইলে থাকলে আপনার বিভাগের মেরিট লিস্ট ও PDF ডাউনলোড লিংক চলে আসবে।</p>
+    <div class="searchrow" style="margin-top:14px">
+      <input id="regInput" type="text" inputmode="numeric" maxlength="11" placeholder="১১ সংখ্যার রেজিস্ট্রেশন নম্বর লিখুন (যেমন: 2422…)" autocomplete="off">
+      <button class="btn" id="searchBtn">খুঁজুন</button>
+    </div>
+    <div class="msg" id="msgBox"></div>
+    <div id="result"></div>
+    <p class="note">শুধু আপনার নিজের রেজিস্ট্রেশন নম্বর দিয়ে খুঁজুন। রেজিস্ট্রেশন নম্বর শুধু আপনার বিভাগ খুঁজে বের করতে ব্যবহার হয় — এই পেজে কোনো রেজিস্ট্রেশন নম্বর দেখানো হয় না।</p>
+  </div>
+
+  <footer>
+    <p>সকল তথ্য জাতীয় বিশ্ববিদ্যালয়ের অফিসিয়াল ওয়েবসাইট <a href="https://result.nu.ac.bd/" target="_blank" rel="noopener">result.nu.ac.bd</a> থেকে নেওয়া।</p>
+    <p>Developed by MD HASAN MAHMUD • Marketing Department, 21-22 Session</p>
+  </footer>
+</div>
+<script>
+var INDEX = null;
+function bn(n){return String(n).replace(/[0-9]/g,function(d){return "০১২৩৪৫৬৭৮৯"[+d];});}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function maskReg(r){return r.slice(0,4)+"******"+r.slice(-3);}
+function deptBySlug(slug){if(!INDEX)return null;for(var i=0;i<INDEX.departments.length;i++){if(INDEX.departments[i].slug===slug)return INDEX.departments[i];}return null;}
+function deptCard(d, scoped){
+  var topper=d.topper?(" • টপার: <b>"+esc(d.topper.name)+" ("+esc(d.topper.gpa)+")</b>"):"";
+  var badge=scoped?(' <span class="badge p">✅ এই বিভাগেরই</span>'):"";
+  return '<div class="dept"><h3>'+esc(d.college_bn)+' — '+esc(d.dept_bn)+badge+'</h3>'
+    +'<div class="en">'+esc(d.college_en)+' • '+esc(d.dept_en)+'</div>'
+    +'<div class="meta">মোট <b>'+bn(d.total||0)+'</b> জন • মেরিট লিস্টে <b>'+bn(d.ranked||0)+'</b> জন • Promoted <b>'+bn(d.promoted||0)+'</b> জন'+topper+'</div>'
+    +'<div class="actions"><a class="dl on" href="pdfs/'+esc(d.file)+'" download>⬇ PDF ডাউনলোড</a>'
+    +'<a class="dl ghost" href="index.html?dept='+encodeURIComponent(d.slug)+'">মেরিট লিস্ট দেখুন →</a></div></div>';
+}
+function showMsg(kind,html){var b=document.getElementById("msgBox");b.className="msg "+kind;b.innerHTML=html;}
+function clearMsg(){var b=document.getElementById("msgBox");b.className="msg";b.innerHTML="";}
+function showScoped(){
+  var params=new URLSearchParams(location.search);
+  var slug=params.get("dept");
+  if(!slug) return;
+  var d=deptBySlug(slug);
+  if(!d) return;
+  document.getElementById("scopedTitle").textContent=d.college_bn+" — "+d.dept_bn;
+  document.getElementById("scopedBody").innerHTML=deptCard(d,false);
+  document.getElementById("scopedCard").style.display="block";
+}
+function doSearch(){
+  var reg=(document.getElementById("regInput").value||"").replace(/\D/g,"");
+  var box=document.getElementById("result");
+  if(!/^\d{11}$/.test(reg)){box.innerHTML="";showMsg("err","সঠিক ১১ সংখ্যার রেজিস্ট্রেশন নম্বর দিন।");return;}
+  if(!INDEX){showMsg("err","তথ্য লোড হচ্ছে — একটু পরে আবার চেষ্টা করুন।");return;}
+  var params=new URLSearchParams(location.search);
+  var scoped=params.get("dept");
+  var slugs=INDEX.regmap[reg];
+  if(!slugs||!slugs.length){
+    box.innerHTML="";
+    showMsg("err","রেজিস্ট্রেশন <b>"+esc(maskReg(reg))+"</b> — এই নম্বরের কোনো মেরিট লিস্ট এখনো তৈরি হয়নি বা ফাইলে পাওয়া যায়নি।<br>নম্বরটি ঠিক আছে কি না দেখে আবার চেষ্টা করুন। মেরিট লিস্টের জন্য আবেদন করতে <a href=\"https://hasan.bro.bd/merit-queue/\" target=\"_blank\" rel=\"noopener\">মেরিট কিউ পেজে যান</a>।");
+    return;
+  }
+  clearMsg();
+  var html='<p style="font-weight:700;color:var(--green);margin-top:12px">✅ রেজিস্ট্রেশন '+esc(maskReg(reg))+' — আপনার বিভাগের মেরিট লিস্ট তৈরি হয়েছে!</p>';
+  slugs.forEach(function(slug){
+    var d=deptBySlug(slug);
+    if(d) html+=deptCard(d, scoped && slug===scoped);
+  });
+  box.innerHTML=html;
+  if(box.scrollIntoView)box.scrollIntoView({behavior:"smooth",block:"center"});
+}
+document.getElementById("searchBtn").onclick=doSearch;
+document.getElementById("regInput").addEventListener("keydown",function(e){if(e.key==="Enter")doSearch();});
+fetch("pdfs-index.json").then(function(r){return r.json();}).then(function(j){
+  INDEX=j;
+  if(j.stats){
+    document.getElementById("stPdfs").textContent=bn(j.stats.pdfs||j.departments.length);
+    document.getElementById("stStudents").textContent=bn(j.stats.students||0);
+    document.getElementById("stRanked").textContent=bn(j.stats.ranked||0);
+    document.getElementById("stPromoted").textContent=bn(j.stats.promoted||0);
+  }
+  showScoped();
+  var params=new URLSearchParams(location.search),r0=params.get("reg");
+  if(r0){document.getElementById("regInput").value=r0.replace(/\D/g,"").slice(0,11);doSearch();}
+}).catch(function(){
+  showMsg("err","তথ্য লোড করা যায়নি। পেজটি রিফ্রেশ করুন।");
+});
+</script>
+</body>
+</html>
